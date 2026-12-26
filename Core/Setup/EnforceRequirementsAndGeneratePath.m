@@ -56,7 +56,10 @@ function EnforceRequirementsAndGeneratePath( Update, OriginalPath, CurrentFolder
                     PathsToAdd = FastStartStruct.PathsToAdd;
                     addpath( PathsToAdd{:} );
                     rehash path;
-                    return;
+                    if ~EnsureLCPSolver
+                        return;
+                    end
+                    % The LCP solver was just rebuilt, so continue, to let MPT detect it.
                 else
                     fprintf( '\n' );
                     disp( [ 'Failed restoring paths and globals from: ' dynareOBCPath '/FastStart.mat due to apparent file corruption.' ] );
@@ -129,6 +132,8 @@ function EnforceRequirementsAndGeneratePath( Update, OriginalPath, CurrentFolder
         tbxmanager require mpt mptdoc cddmex fourier hysdel lcp espresso;
     end
     tbxmanager restorepath;
+
+    EnsureLCPSolver;
 
     addpath( genpath( [ dynareOBCPath '/Extern/YALMIP/' ] ) );
     addpath( [ dynareOBCPath '/Extern/eigtool/num_comp/pseudo_radius/' ] );
