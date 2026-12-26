@@ -12,7 +12,7 @@ cfg.CustomSourceCode = '#define muDoubleScalarIsNaN( x ) 0';
 cfg.MATLABSourceComments = true;
 cfg.GenerateReport = true;
 cfg.ConstantFoldingTimeout = 2147483647;
-cfg.EnableDynamicMemoryAllocation = true;
+cfg = SetCoderCompatibility( cfg, true );
 cfg.SaturateOnIntegerOverflow = false;
 cfg.EnableAutoExtrinsicCalls = false;
 cfg.InlineBetweenUserFunctions = 'Always';
@@ -24,7 +24,6 @@ cfg.ResponsivenessChecks = false;
 cfg.ExtrinsicCalls = false;
 cfg.EchoExpressions = false;
 cfg.GlobalDataSyncMethod = 'NoSync';
-cfg.SIMDAcceleration = 'Full';
 
 %% Define argument types for entry-point 'QuickPCheck'.
 ARGS = cell(1,1);

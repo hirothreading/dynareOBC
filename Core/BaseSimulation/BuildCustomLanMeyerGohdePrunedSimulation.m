@@ -16,7 +16,7 @@ cfg.ConstantInputs = 'Remove';
 cfg.GenerateReport = true;
 cfg.ConstantFoldingTimeout = 2147483647;
 cfg.EnableVariableSizing = true;
-cfg.EnableDynamicMemoryAllocation = true;
+cfg = SetCoderCompatibility( cfg, true );
 cfg.SaturateOnIntegerOverflow = false;
 cfg.EnableAutoExtrinsicCalls = false;
 cfg.InlineBetweenUserFunctions = 'Always';
@@ -27,7 +27,6 @@ cfg.IntegrityChecks = false;
 cfg.ResponsivenessChecks = false;
 cfg.ExtrinsicCalls = false;
 cfg.GlobalDataSyncMethod = 'NoSync';
-cfg.SIMDAcceleration = 'Full';
 
 %% Define argument types for entry-point 'CustomLanMeyerGohdePrunedSimulation'.
 ARGS = cell(1,1);

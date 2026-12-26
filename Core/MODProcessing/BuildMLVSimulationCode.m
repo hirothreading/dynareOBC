@@ -11,10 +11,10 @@ cfg.GenerateReport = true;
 cfg.ConstantFoldingTimeout = 2147483647;
 if dynareOBC.Estimation || dynareOBC.Smoothing
     cfg.EnableVariableSizing = true;
-    cfg.EnableDynamicMemoryAllocation = true;
+    cfg = SetCoderCompatibility( cfg, true );
 else
     cfg.EnableVariableSizing = false;
-    cfg.EnableDynamicMemoryAllocation = false;
+    cfg = SetCoderCompatibility( cfg, false );
 end
 cfg.SaturateOnIntegerOverflow = false;
 cfg.EnableAutoExtrinsicCalls = false;
@@ -26,7 +26,6 @@ cfg.IntegrityChecks = false;
 cfg.ResponsivenessChecks = false;
 cfg.ExtrinsicCalls = false;
 cfg.GlobalDataSyncMethod = 'NoSync';
-cfg.SIMDAcceleration = 'Full';
 
 %% Define argument types for entry-point 'dynareOBCTempGetMLVs'.
 ARGS = cell(1,1);
